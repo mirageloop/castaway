@@ -1,4 +1,4 @@
-package io.github.ryanmwright.castaway.core.setup
+package io.github.mirageloop.castaway.core.setup
 
 /** Where a Chromecast's local setup API can be reached. */
 data class SetupEndpoint(val host: String, val secure: Boolean) {

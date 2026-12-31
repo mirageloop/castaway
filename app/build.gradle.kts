@@ -14,12 +14,12 @@ val signing = providers.fileContents(layout.file(signingFile.map { File(it) })).
     ?.let { text -> Properties().apply { load(text.reader()) } }
 
 android {
-    namespace = "io.github.ryanmwright.castaway"
+    namespace = "io.github.mirageloop.castaway"
     compileSdk = 36
     buildToolsVersion = "36.0.0"
 
     defaultConfig {
-        applicationId = "io.github.ryanmwright.castaway"
+        applicationId = "io.github.mirageloop.castaway"
         minSdk = 29
         // 37 brings local-network permission rules: see docs/DESIGN.md section 5 before raising it.
         targetSdk = 36

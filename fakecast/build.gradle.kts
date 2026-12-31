@@ -15,7 +15,7 @@ kotlin {
 }
 
 application {
-    mainClass = "io.github.ryanmwright.castaway.fakecast.MainKt"
+    mainClass = "io.github.mirageloop.castaway.fakecast.MainKt"
 }
 
 dependencies {

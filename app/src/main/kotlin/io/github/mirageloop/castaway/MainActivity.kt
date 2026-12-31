@@ -1,11 +1,11 @@
-package io.github.ryanmwright.castaway
+package io.github.mirageloop.castaway
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import io.github.ryanmwright.castaway.ui.CastawayTheme
-import io.github.ryanmwright.castaway.ui.HomeScreen
+import io.github.mirageloop.castaway.ui.CastawayTheme
+import io.github.mirageloop.castaway.ui.HomeScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

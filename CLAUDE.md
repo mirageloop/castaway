@@ -10,7 +10,7 @@ Android app that sets up and controls a Chromecast locally, without Google Home.
 The owner's Chromecast works and is hard to set up again. Never send a factory reset, forget-network
 or connect-Wi-Fi request to a real device unless the owner asks for it in this session. Use `fakecast`.
 
-Don't create the GitHub repo or push before session 9 of the runbook.
+The repo is public: github.com/mirageloop/castaway. Check for secrets and personal data before pushing.
 
 ## Build
 

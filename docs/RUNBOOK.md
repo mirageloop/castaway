@@ -10,7 +10,7 @@
 
 **If it runs long:** stop at the last working step, commit, and log exactly where to resume. Each session leaves an app that builds.
 
-**Standing rules:** no factory reset, forget-network or connect request to the real Chromecast unless the owner asks in that session. No GitHub repo creation or push before Session 9.
+**Standing rules:** no factory reset, forget-network or connect request to the real Chromecast unless the owner asks in that session. The GitHub repo is public, so check for secrets and personal data before each push.
 
 | # | Session | Depends on | Needs the owner |
 |---|---|---|---|
@@ -22,7 +22,7 @@
 | 6 | Cast channel and remote | 3 | **Checkpoint B** |
 | 7 | Cast links and files | 6 | Try a video |
 | 8 | Slideshow and polish | 7 | Try a slideshow |
-| 9 | GitHub CI and Obtainium | 1; best after 8 | Repo name, visibility, secrets |
+| 9 | GitHub CI and Obtainium | 1; best after 8 | Licence, secrets |
 | 10 | Real setup test and 1.0 | 5, 9 | **Checkpoint C** |
 
 Sessions 4, 5 and 6 can be done in any order.
@@ -112,8 +112,8 @@ Sessions 4, 5 and 6 can be done in any order.
 ### [ ] Session 9: GitHub CI and Obtainium
 **Read:** Design 8.
 1. Check the whole git history for keys, SSIDs and personal data.
-2. **Ask the owner** for the repo name, visibility and licence. Obtainium needs a token for private repos.
-3. Create the repo, push, add `ci.yml` and `release.yml`.
+2. **Ask the owner** for a licence. The repo is `mirageloop/castaway`, public, created early.
+3. Add `ci.yml` and `release.yml`.
 4. Give the owner commands to add the signing key as secrets. They run them.
 5. Tag `v0.9.0`.
 
@@ -132,7 +132,7 @@ Sessions 4, 5 and 6 can be done in any order.
 
 | Date | Session | Result | Notes for next session |
 |---|---|---|---|
-| 2026-12-31 | 1 | Done except publishing. Signed APK builds and opens on the emulator (API 37); tests and lint pass. Versions are in `gradle/libs.versions.toml`; lifecycle is 2.10.0 because 2.11 needs compileSdk 37 | Publishing waits for `io.github.ryanmwright.castaway` in `android.publish.packages`, then run `scripts/release.sh --publish`. Owner to back up `~/.config/castkeeper`. In a new env run `scripts/kraal-java-ca.sh` first. The flake's `android` shell is untested. `validateDistributionUrl=false` in the wrapper because HEAD requests get a 401 here; the checksum still applies. If adb hangs, run `kraal vm wait phone`. Next: session 2 |
+| 2026-12-31 | 1 | Done except publishing. Signed APK builds and opens on the emulator (API 37); tests and lint pass. Versions are in `gradle/libs.versions.toml`; lifecycle is 2.10.0 because 2.11 needs compileSdk 37 | Publishing waits for `io.github.mirageloop.castaway` in `android.publish.packages`, then run `scripts/release.sh --publish`. Owner to back up `~/.config/castkeeper`. In a new env run `scripts/kraal-java-ca.sh` first. The flake's `android` shell is untested. `validateDistributionUrl=false` in the wrapper because HEAD requests get a 401 here; the checksum still applies. If adb hangs, run `kraal vm wait phone`. `.git/config` is read-only in the env, so the owner adds the `origin` remote on the host; until then push to `git@github.com:mirageloop/castaway.git` directly. SSH needs GitHub's host keys in `~/.ssh/known_hosts`. Next: session 2 |
 
 ---
 

@@ -30,7 +30,7 @@ Google Home no longer sets up the owner's Gen 1 Chromecast (H2G2-42). The device
 
 ## 3. Architecture
 
-Kotlin, Compose, Material 3, coroutines. minSdk 29, compile/targetSdk 36. Package `io.github.ryanmwright.castaway`.
+Kotlin, Compose, Material 3, coroutines. minSdk 29, compile/targetSdk 36. Package `io.github.mirageloop.castaway`.
 
 ```
 /work

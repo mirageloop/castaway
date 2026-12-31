@@ -1,4 +1,4 @@
-package io.github.ryanmwright.castaway.ui
+package io.github.mirageloop.castaway.ui
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
