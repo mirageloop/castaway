@@ -1,5 +1,5 @@
 {
-  description = "Castkeeper: set up and control a Chromecast without Google Home";
+  description = "Castaway: set up and control a Chromecast without Google Home";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 

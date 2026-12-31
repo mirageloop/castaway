@@ -1,4 +1,4 @@
-package io.github.ryanmwright.castkeeper.ui
+package io.github.ryanmwright.castaway.ui
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -11,7 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
 @Composable
-fun CastkeeperTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+fun CastawayTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     val context = LocalContext.current
     val colors = when {
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->

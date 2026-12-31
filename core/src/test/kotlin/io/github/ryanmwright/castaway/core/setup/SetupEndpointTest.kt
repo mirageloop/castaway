@@ -1,4 +1,4 @@
-package io.github.ryanmwright.castkeeper.core.setup
+package io.github.ryanmwright.castaway.core.setup
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

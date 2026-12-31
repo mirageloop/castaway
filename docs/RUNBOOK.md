@@ -1,4 +1,4 @@
-# Castkeeper: runbook
+# Castaway: runbook
 
 ## How to run a session
 
@@ -44,14 +44,14 @@ Sessions 4, 5 and 6 can be done in any order.
 1. Models with every field optional and unknown fields ignored.
 2. `PasswordEncryptor`, including the PKCS#1 wrapping.
 3. `SetupClient` with probing, pinning, result types and all operations.
-4. fakecast setup endpoints and fault switches.
+4. fakecast setup endpoints and fault switches. Its default device name is "Wilson".
 5. `CompatibilityCheck`: info, key parse, saved networks, scan and results only.
 
 **Done when:** tests cover key formats, Unicode and quotes in SSIDs/passwords, HTTP and HTTPS, scan fallback, certificate change, each fault switch, and that the compatibility check sends no changing request.
 
 ### [ ] Session 3: Discovery and compatibility check
 **Read:** Design 2, 5.
-1. Navigation, theme, empty and error states.
+1. Navigation, theme, empty and error states, including the Wilson one (Design 2).
 2. `DeviceDiscovery`, device list, manual IP.
 3. Device detail screen.
 4. Compatibility screen and redacted report, with a redaction test.
@@ -132,7 +132,7 @@ Sessions 4, 5 and 6 can be done in any order.
 
 | Date | Session | Result | Notes for next session |
 |---|---|---|---|
-| 2026-12-31 | 1 | Done except publishing. Signed APK builds and opens on the emulator (API 37); tests and lint pass. Versions are in `gradle/libs.versions.toml`; lifecycle is 2.10.0 because 2.11 needs compileSdk 37 | Publishing waits for `io.github.ryanmwright.castkeeper` in `android.publish.packages`, then run `scripts/release.sh --publish`. Owner to back up `~/.config/castkeeper`. In a new env run `scripts/kraal-java-ca.sh` first. The flake's `android` shell is untested. `validateDistributionUrl=false` in the wrapper because HEAD requests get a 401 here; the checksum still applies. If adb hangs, run `kraal vm wait phone`. Next: session 2 |
+| 2026-12-31 | 1 | Done except publishing. Signed APK builds and opens on the emulator (API 37); tests and lint pass. Versions are in `gradle/libs.versions.toml`; lifecycle is 2.10.0 because 2.11 needs compileSdk 37 | Publishing waits for `io.github.ryanmwright.castaway` in `android.publish.packages`, then run `scripts/release.sh --publish`. Owner to back up `~/.config/castkeeper`. In a new env run `scripts/kraal-java-ca.sh` first. The flake's `android` shell is untested. `validateDistributionUrl=false` in the wrapper because HEAD requests get a 401 here; the checksum still applies. If adb hangs, run `kraal vm wait phone`. Next: session 2 |
 
 ---
 

@@ -1,8 +1,8 @@
-# Castkeeper: design
+# Castaway: design
 
 ## 1. Context
 
-Google Home no longer sets up the owner's Gen 1 Chromecast (H2G2-42). The device still works, and has a local setup API that the [EMCOT guide](https://emcot.world/How_To_Connect_a_Gen_1_H2G2_42_Chromecast_Without_Google_Home) drives by hand with curl and Node. Castkeeper does those steps from a phone and adds the useful local parts of Google Home.
+Google Home no longer sets up the owner's Gen 1 Chromecast (H2G2-42). The device still works, and has a local setup API that the [EMCOT guide](https://emcot.world/How_To_Connect_a_Gen_1_H2G2_42_Chromecast_Without_Google_Home) drives by hand with curl and Node. Castaway does those steps from a phone and adds the useful local parts of Google Home.
 
 **Decisions made:** Gen 1 is the target, other models best effort and labelled untested. Android 10+. Management, remote and casting all included. Delivery through kraal's F-Droid repo first, then GitHub CI releases for Obtainium.
 
@@ -26,9 +26,11 @@ Google Home no longer sets up the owner's Gen 1 Chromecast (H2G2-42). The device
 | **Compatibility check** | Read-only: which endpoints answer, whether the key is usable, whether scanning works. Indicates if setup should work later, without a reset |
 | **Diagnostics** | Copyable report with MAC, SSIDs, IDs and keys redacted |
 
+**Name and running joke:** the app is called Castaway, after the film. Wilson appears twice, and only where it can't confuse anyone: fakecast calls itself "Wilson", and when no Chromecast is found the empty screen says "WILSON!" above the plain explanation and next steps. Never in error messages, confirmations or anything about resetting.
+
 ## 3. Architecture
 
-Kotlin, Compose, Material 3, coroutines. minSdk 29, compile/targetSdk 36. Package `io.github.ryanmwright.castkeeper`.
+Kotlin, Compose, Material 3, coroutines. minSdk 29, compile/targetSdk 36. Package `io.github.ryanmwright.castaway`.
 
 ```
 /work
@@ -70,7 +72,7 @@ Base: probe `https://IP:8443`, then `http://IP:8008`. Hotspot IP: `192.168.255.2
 **Rules**
 - **Encryption:** RSA PKCS#1 v1.5 over UTF-8 bytes with no newline; single-line base64. The key is base64 PKCS#1 DER, so wrap it in a SubjectPublicKeyInfo header for Java's `KeyFactory`. Accept PEM or SPKI too.
 - **Network values:** use `wpa_auth`/`wpa_cipher` from the scan. For a manually typed hidden network default to 7/4 (WPA2-PSK). Open networks omit `enc_passwd`; mark untested.
-- **User-Agent:** set a plain `Castkeeper`. The H2G2-42 scripts report 404s on POSTs with browser-style values, and Android's default is one.
+- **User-Agent:** set a plain `Castaway`. The H2G2-42 scripts report 404s on POSTs with browser-style values, and Android's default is one.
 - **TLS:** self-signed certificates accepted in this client only, max TLS 1.2, certificate pinned for the session. First contact is unauthenticated, so say in the README that setup should be done somewhere trusted.
 - **Retries:** never automatically resend connect, forget, reboot or reset. Save may be retried once if it gets no reply.
 - **Result types:** `Ok`, `Unsupported` (401/403/404), `Unreachable`, `Rejected(status)`, `BadResponse`. `Unsupported` disables just that feature.

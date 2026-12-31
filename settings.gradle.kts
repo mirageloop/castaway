@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "castkeeper"
+rootProject.name = "castaway"
 include(":app", ":core", ":fakecast")

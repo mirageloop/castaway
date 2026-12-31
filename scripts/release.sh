@@ -10,7 +10,7 @@ code=$(( $(date +%s) / 60 ))
 name=$(git describe --tags --match 'v*' --dirty 2>/dev/null | sed 's/^v//' || true)
 name=${name:-0.1.0-$(git rev-parse --short HEAD 2>/dev/null || echo dev)}
 
-./gradlew :app:assembleRelease "-Pcastkeeper.versionCode=$code" "-Pcastkeeper.versionName=$name"
+./gradlew :app:assembleRelease "-Pcastaway.versionCode=$code" "-Pcastaway.versionName=$name"
 
 apk=app/build/outputs/apk/release/app-release.apk
 [[ -f $apk ]] || { echo "No signed APK: is ~/.config/castkeeper/signing.properties there?" >&2; exit 1; }

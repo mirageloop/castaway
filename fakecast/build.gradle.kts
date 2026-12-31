@@ -15,7 +15,7 @@ kotlin {
 }
 
 application {
-    mainClass = "io.github.ryanmwright.castkeeper.fakecast.MainKt"
+    mainClass = "io.github.ryanmwright.castaway.fakecast.MainKt"
 }
 
 dependencies {

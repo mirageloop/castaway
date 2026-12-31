@@ -1,4 +1,4 @@
-# Castkeeper
+# Castaway
 
 Android app that sets up and controls a Chromecast locally, without Google Home.
 
@@ -20,7 +20,7 @@ Don't create the GitHub repo or push before session 9 of the runbook.
 - In a kraal env, the SDK comes from `kraal.nix` and the JDK from the flake. If Gradle can't
   download anything ("PKIX path building failed"), run `scripts/kraal-java-ca.sh` once.
 - Without kraal on NixOS: `nix develop .#android`.
-- The release key is in `~/.config/castkeeper/`, never in the repo. Don't regenerate it: kraal and
+- The release key is in `~/.config/castkeeper/` (the app's first name), never in the repo. Don't regenerate it: kraal and
   Android both refuse updates from a different signer.
 - Debug builds have the id suffix `.debug`, so they install next to the published app.
 

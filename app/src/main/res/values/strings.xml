@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Castkeeper</string>
+    <string name="app_name">Castaway</string>
     <string name="home_intro">Set up and control a Chromecast without Google Home.</string>
     <string name="home_status">Early build: nothing to control yet.</string>
 </resources>

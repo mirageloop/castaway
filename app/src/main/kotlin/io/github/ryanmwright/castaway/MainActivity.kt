@@ -1,18 +1,18 @@
-package io.github.ryanmwright.castkeeper
+package io.github.ryanmwright.castaway
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import io.github.ryanmwright.castkeeper.ui.CastkeeperTheme
-import io.github.ryanmwright.castkeeper.ui.HomeScreen
+import io.github.ryanmwright.castaway.ui.CastawayTheme
+import io.github.ryanmwright.castaway.ui.HomeScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            CastkeeperTheme { HomeScreen() }
+            CastawayTheme { HomeScreen() }
         }
     }
 }

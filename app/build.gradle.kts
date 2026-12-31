@@ -8,24 +8,24 @@ plugins {
 
 // The release key lives outside the repo. This file names it and holds its passwords:
 // storeFile, storePassword, keyAlias, keyPassword. Without it, release builds are unsigned.
-val signingFile = providers.environmentVariable("CASTKEEPER_SIGNING")
+val signingFile = providers.environmentVariable("CASTAWAY_SIGNING")
     .orElse(providers.systemProperty("user.home").map { "$it/.config/castkeeper/signing.properties" })
 val signing = providers.fileContents(layout.file(signingFile.map { File(it) })).asText.orNull
     ?.let { text -> Properties().apply { load(text.reader()) } }
 
 android {
-    namespace = "io.github.ryanmwright.castkeeper"
+    namespace = "io.github.ryanmwright.castaway"
     compileSdk = 36
     buildToolsVersion = "36.0.0"
 
     defaultConfig {
-        applicationId = "io.github.ryanmwright.castkeeper"
+        applicationId = "io.github.ryanmwright.castaway"
         minSdk = 29
         // 37 brings local-network permission rules: see docs/DESIGN.md section 5 before raising it.
         targetSdk = 36
         // Published builds pass both; scripts/release.sh uses minutes since the epoch.
-        versionCode = providers.gradleProperty("castkeeper.versionCode").map(String::toInt).getOrElse(1)
-        versionName = providers.gradleProperty("castkeeper.versionName").getOrElse("0.1.0-dev")
+        versionCode = providers.gradleProperty("castaway.versionCode").map(String::toInt).getOrElse(1)
+        versionName = providers.gradleProperty("castaway.versionName").getOrElse("0.1.0-dev")
     }
 
     signingConfigs {
